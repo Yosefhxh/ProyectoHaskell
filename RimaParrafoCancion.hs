@@ -1,14 +1,9 @@
--- Programa para determinar el tipo de rima en un párrafo de canción
--- Basado en: https://www.escribircanciones.com.ar/icomo-escribir-canciones/65-rimas-avazadas.html
-
 import Data.Char (toLower, isLetter)
 import Data.List (nub, findIndex)
 
--- Función para obtener las vocales
 esVocal :: Char -> Bool
 esVocal c = toLower c `elem` "aeiouáéíóúü"
 
--- Función para normalizar texto (eliminar tildes y convertir a minúsculas)
 normalizarCaracter :: Char -> Char
 normalizarCaracter 'á' = 'a'
 normalizarCaracter 'é' = 'e'
@@ -21,37 +16,30 @@ normalizarCaracter c = toLower c
 normalizar :: String -> String
 normalizar = map normalizarCaracter
 
--- Obtener la última palabra de un verso
 ultimaPalabra :: String -> String
 ultimaPalabra verso = 
     let palabras = words verso
     in if null palabras then "" else last palabras
 
--- Obtener la terminación de una palabra (desde la última vocal acentuada)
--- Para simplificar, tomamos las últimas 3 letras
 terminacion :: String -> String
 terminacion palabra = 
     let limpia = filter isLetter palabra
         norm = normalizar limpia
     in if length norm >= 3 then drop (length norm - 3) norm else norm
 
--- Obtener solo las vocales de la terminación (para rima asonante)
 soloVocales :: String -> String
 soloVocales = filter esVocal . normalizar
 
--- Determinar si dos palabras riman consonantemente
 rimaConsonante :: String -> String -> Bool
 rimaConsonante p1 p2 = 
     terminacion p1 == terminacion p2 && p1 /= p2
 
--- Determinar si dos palabras riman asonantemente
 rimaAsonante :: String -> String -> Bool
 rimaAsonante p1 p2 = 
     let v1 = soloVocales (terminacion p1)
         v2 = soloVocales (terminacion p2)
     in v1 == v2 && not (null v1) && p1 /= p2
 
--- Asignar letras al esquema de rima
 asignarEsquema :: [String] -> String
 asignarEsquema versos = 
     let palabras = map ultimaPalabra versos
@@ -71,7 +59,6 @@ asignarEsquema versos =
             | rimaConsonante palabra p = Just letra
             | otherwise = encontrarRima palabra rest
 
--- Identificar el patrón de rima
 identificarPatron :: String -> String
 identificarPatron esquema
     | esquema == "AABB" = "Pareado (AABB) - rima consonante"
@@ -82,7 +69,6 @@ identificarPatron esquema
     | length (nub esquema) == length esquema = "Verso libre - sin rima"
     | otherwise = "Rima " ++ esquema
 
--- Analizar el tipo de rima
 analizarRima :: [String] -> String
 analizarRima versos
     | null versos = "No hay versos para analizar"
@@ -97,7 +83,6 @@ analizarRima versos
            "Tipo de rima: " ++ tipoRima ++ "\n" ++
            "Palabras finales: " ++ unwords palabrasFinales
 
--- Determinar si la rima es consonante o asonante
 determinarTipoRima :: [String] -> String
 determinarTipoRima palabras
     | hayRimaConsonante palabras = "Consonante (riman vocales y consonantes)"
@@ -110,7 +95,6 @@ determinarTipoRima palabras
         hayRimaAsonante (p:ps) = any (rimaAsonante p) ps || hayRimaAsonante ps
         hayRimaAsonante [] = False
 
--- Función principal
 main :: IO ()
 main = do
     putStrLn "=== Analizador de Rimas en Canciones ==="
@@ -130,7 +114,6 @@ main = do
         putStrLn ""
         mostrarEjemplos
 
--- Leer versos hasta que el usuario escriba "FIN"
 leerVersos :: [String] -> IO [String]
 leerVersos acumulados = do
     linea <- getLine
@@ -140,7 +123,6 @@ leerVersos acumulados = do
             then leerVersos acumulados
             else leerVersos (acumulados ++ [linea])
 
--- Mostrar ejemplos
 mostrarEjemplos :: IO ()
 mostrarEjemplos = do
     putStrLn "=== Ejemplos de patrones de rima ==="

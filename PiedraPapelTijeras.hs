@@ -1,24 +1,16 @@
--- Programa de Piedra, Papel o Tijeras
--- 1 = Piedra, 2 = Papel, 3 = Tijeras
--- Determina el ganador entre dos jugadores
-
--- Tipo de dato para representar las opciones
 data Jugada = Piedra | Papel | Tijeras deriving (Eq, Show)
 
--- Convertir número a jugada
 numeroAJugada :: Int -> Maybe Jugada
 numeroAJugada 1 = Just Piedra
 numeroAJugada 2 = Just Papel
 numeroAJugada 3 = Just Tijeras
 numeroAJugada _ = Nothing
 
--- Convertir jugada a nombre
 nombreJugada :: Jugada -> String
 nombreJugada Piedra = "Piedra"
 nombreJugada Papel = "Papel"
 nombreJugada Tijeras = "Tijeras"
 
--- Determinar el ganador
 determinarGanador :: Jugada -> Jugada -> String
 determinarGanador j1 j2
     | j1 == j2 = "Empate"
@@ -30,7 +22,6 @@ determinarGanador j1 j2
         gana Papel Piedra = True
         gana _ _ = False
 
--- Función para mostrar el resultado detallado
 mostrarResultado :: Int -> Int -> String
 mostrarResultado n1 n2 =
     case (numeroAJugada n1, numeroAJugada n2) of
@@ -44,7 +35,6 @@ mostrarResultado n1 n2 =
                "Jugador 2: " ++ nombre2 ++ " (" ++ show n2 ++ ")\n" ++
                "Resultado: " ++ resultado
 
--- Función principal
 main :: IO ()
 main = do
     putStrLn "=== Piedra, Papel o Tijeras ==="
@@ -66,7 +56,6 @@ main = do
     putStrLn $ mostrarResultado jugador1 jugador2
     putStrLn ""
     
-    -- Mostrar ejemplos de reglas
     putStrLn "Reglas del juego:"
     putStrLn "• Piedra vence Tijeras"
     putStrLn "• Tijeras vence Papel"
