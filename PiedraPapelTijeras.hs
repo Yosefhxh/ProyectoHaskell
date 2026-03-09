@@ -7,7 +7,7 @@ quienGana j1 j2
     | otherwise          = "Gana Jugador 2"
 
 jugar :: Int -> Int -> IO ()
-jugar a b = putStrLn $ "Jugador 1 elige " ++ show a ++ ", Jugador 2 elige " ++ show b ++ " -> " ++ resultado
+jugar a b = putStrLn $ "Jugador 1 elige: " ++ show a ++ ", Jugador 2 elige: " ++ show b ++ " -> " ++ resultado
   where
     resultado
         | a == b          = "¡ES UN EMPATE!"
